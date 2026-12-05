@@ -6,11 +6,26 @@ local D={["CUB SKINS"]={{"Bee Cub","215–225","4/5"},{"Snow Cub","115–125","4
 local G=n("ScreenGui",{Name="BSS_UI",ResetOnSpawn=false,Parent=P})
 local M=n("Frame",{Size=UDim2.new(0,750,0,500),Position=UDim2.new(0.5,-375,0.5,-250),BackgroundColor3=Color3.fromRGB(18,18,18),Draggable=true,Visible=false,Parent=G})
 n("UICorner",{CornerRadius=UDim.new(0,8),Parent=M})
-U.InputBegan:Connect(function(i,g)if not g and i.KeyCode==Enum.KeyCode.RightShift then M.Visible=not M.Visible end end)
+
+-- ОТКРЫТИЕ НА RIGHT ALT
+U.InputBegan:Connect(function(i,g)if not g and i.KeyCode==Enum.KeyCode.RightAlt then M.Visible=not M.Visible end end)
+
+-- РАСТЯГИВАНИЕ (Уголок в правом нижнем углу)
+local RZ=n("TextButton",{Size=UDim2.new(0,15,0,15),Position=UDim2.new(1,-15,1,-15),BackgroundColor3=Color3.fromRGB(60,60,70),Text="◢",TextColor3=Color3.new(1,1,1),TextSize=10,Parent=M})
+n("UICorner",{CornerRadius=UDim.new(0,4),Parent=RZ})
+local drag, sSize, sPos
+RZ.MouseButton1Down:Connect(function() drag=true; sSize=M.AbsoluteSize; sPos=U:GetMouseLocation() end)
+U.InputEnded:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then drag=false end end)
+U.InputChanged:Connect(function(i)
+    if drag and (i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch) then
+        local d=U:GetMouseLocation()-sPos
+        M.Size=UDim2.new(0,math.max(500, sSize.X+d.X),0,math.max(350, sSize.Y+d.Y))
+    end
+end)
 
 local H=n("Frame",{Size=UDim2.new(1,0,0,40),BackgroundTransparency=1,Parent=M})
 n("TextLabel",{Size=UDim2.new(1,-100,1,0),Position=UDim2.new(0,10,0,0),BackgroundTransparency=1,Text="Gionix hub",TextColor3=Color3.new(1,1,1),Font=Enum.Font.GothamBold,TextSize=16,TextXAlignment=Enum.TextXAlignment.Left,Parent=H})
-local C=n("TextButton",{Size=UDim2.new(0,30,0,30),Position=UDim2.new(1,-40,0,5),BackgroundColor3=Color3.fromRGB(200,50,50),Text="X",TextColor3=Color3.new(1,1,1),Font=Enum.Font.GothamBold,TextSize=14,Parent=M})
+local C=n("TextButton",{Size=UDim2.new(0,30,0,30),Position=UDim2.new(1,-35,0,5),BackgroundColor3=Color3.fromRGB(200,50,50),Text="X",TextColor3=Color3.new(1,1,1),Font=Enum.Font.GothamBold,TextSize=14,Parent=M})
 n("UICorner",{CornerRadius=UDim.new(0,4),Parent=C})
 C.MouseButton1Click:Connect(function()M.Visible=false end)
 
